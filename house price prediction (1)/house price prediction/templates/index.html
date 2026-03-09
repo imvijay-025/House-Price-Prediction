@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>IND Rooms - House Price Predictor</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/ind_rooms_logo.png') }}" />
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+
+    <!-- Link to the new premium CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+
+    <!-- External Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Background Blobs for Visual Interest -->
+    <div class="background-blobs">
+        <div class="blob"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container"
+            style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 1rem;">
+            <a class="navbar-brand" href="/">
+                <img src="{{ url_for('static', filename='images/ind_rooms_logo.png') }}" alt="IND Rooms Logo">
+            </a>
+            <div style="display: flex;">
+                <a class="nav-link" href="#">Home</a>
+                <a class="nav-link" href="#">About</a>
+                <a class="nav-link" href="#">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="prediction-card">
+                <center>
+                    <h2>IND Rooms Predictor</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 2.5rem;">Enter your house details below to get an
+                        instant valuation.</p>
+                </center>
+
+                <form action="{{ url_for('predict')}}" method="post" id="prediction_form">
+                    <div class="form-group">
+                        <label class="control-label">House Type<span style="color: var(--accent);">*</span></label>
+                        <select name="h_type" class="form-control" required>
+                            <option value="">Select House Type</option>
+                            <option value="0">Apartment</option>
+                            <option value="1">Duplex</option>
+                            <option value="2">Pent House</option>
+                            <option value="3">Tenament</option>
+                            <option value="4">Triplex</option>
+                            <option value="5">Villa</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label">Location<span style="color: var(--accent);">*</span></label>
+                        <select name="location" class="form-control" required>
+                            <option value="">Select Location</option>
+                            <option value="0">White Town</option>
+                            <option value="1">Heritage Town</option>
+                            <option value="2">Lawspet</option>
+                            <option value="3">Nellithope</option>
+                            <option value="4">Muthialpet</option>
+                            <option value="5">Oulgaret</option>
+                            <option value="6">Villianur</option>
+                            <option value="7">Ariyankuppam</option>
+                            <option value="8">Bahour</option>
+                            <option value="9">Nettapakkam</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label">Size (BHK)<span style="color: var(--accent);">*</span></label>
+                        <select name="size" class="form-control" required>
+                            <option value="">Select Size</option>
+                            <option value="0">1 BHK</option>
+                            <option value="1">2 BHK</option>
+                            <option value="2">3 BHK</option>
+                            <option value="3">4 BHK</option>
+                            <option value="4">5 BHK</option>
+                        </select>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div class="form-group">
+                            <label class="control-label">Bathrooms<span style="color: var(--accent);">*</span></label>
+                            <input name="bath" placeholder="e.g. 2" class="form-control" type="number" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label">Balconies<span style="color: var(--accent);">*</span></label>
+                            <input name="balcony" placeholder="e.g. 1" class="form-control" type="number" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label">Area (sqft)<span style="color: var(--accent);">*</span></label>
+                        <input name="total_sqft" placeholder="e.g. 1200" class="form-control" type="number" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Calculate Price Prediction</button>
+                </form>
+
+                {% if prediction_text %}
+                <div class="result-section">
+                    <div class="result-heading">
+                        Estimated Value: <span class="result-value">{{ prediction_text.split('₹')[1] }}</span>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <img src="{{ url_for('static', filename='images/ind_rooms_logo.png') }}" alt="IND Rooms Logo"
+                class="footer-logo">
+            <div class="social-links">
+                <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p class="copyright">Copyright &copy; IND Rooms 2026. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Custom Micro-animations or JS if needed -->
+    <script>
+        // Subtle form entrance animation improvement
+        document.querySelectorAll('.form-group').forEach((el, i) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(10px)';
+            el.style.transition = `all 0.5s ease ${i * 0.1}s`;
+            setTimeout(() => {
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+
+</html>
